@@ -1,0 +1,108 @@
+name: generate-thumbnails
+
+on:
+  push:
+    paths:
+      - "packages/*.spk"
+      - ".github/workflows/update-package-index.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-package-index
+  cancel-in-progress: false
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Generate thumbnails and package index
+        env:
+          SITE_BASE_URL: https://chrisjbawden.github.io/sspr
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import tarfile
+          from pathlib import Path
+          from urllib.parse import quote
+
+          root = Path.cwd()
+          packages_dir = root / "packages"
+          index_path = root / "index.html"
+          base_url = os.environ["SITE_BASE_URL"].rstrip("/")
+          entries = []
+
+          def read_info(archive, package_path):
+              info_file = archive.extractfile("INFO")
+              if info_file is None:
+                  raise ValueError(f"{package_path.name} does not contain INFO")
+              info = {}
+              for line in info_file.read().decode("utf-8", errors="replace").splitlines():
+                  match = re.match(r'^([A-Za-z0-9_]+)="(.*)"\s*$', line)
+                  if match:
+                      info[match.group(1)] = match.group(2)
+              return info
+
+          for package_path in sorted(packages_dir.glob("*.spk")):
+              with tarfile.open(package_path, "r:*") as archive:
+                  info = read_info(archive, package_path)
+                  package = info.get("package", package_path.stem)
+                  version = info.get("version", "")
+                  if not version:
+                      raise ValueError(f"{package_path.name} has no version in INFO")
+
+                  folder = f"{package}-{version}"
+                  thumbnail_path = root / "thumbnails" / folder / "thumbnail.png"
+                  thumbnail_url = None
+                  for icon_name in ("PACKAGE_ICON_256.PNG", "PACKAGE_ICON.PNG"):
+                      try:
+                          icon = archive.extractfile(icon_name)
+                      except KeyError:
+                          continue
+                      if icon is not None:
+                          thumbnail_path.parent.mkdir(parents=True, exist_ok=True)
+                          thumbnail_path.write_bytes(icon.read())
+                          thumbnail_url = f"thumbnails/{folder}/thumbnail.png"
+                          break
+
+              entries.append({
+                  "package": package,
+                  "version": version,
+                  "dname": info.get("displayname", package),
+                  "desc": info.get("description", ""),
+                  "maintainer": info.get("maintainer", ""),
+                  "distributor": info.get("distributor", ""),
+                  "arch": info.get("arch", "noarch"),
+                  "firmware": info.get("os_min_ver", ""),
+                  "link": f"{base_url}/packages/{quote(package_path.name)}",
+                  "thumbnail": [thumbnail_url] if thumbnail_url else [],
+                  "qinst": True,
+                  "qupgrade": True,
+                  "qstart": True,
+                  "thirdparty": True,
+                  "size": package_path.stat().st_size,
+              })
+
+          manifest = json.dumps({"packages": entries}, indent=2, ensure_ascii=False)
+          html = index_path.read_text(encoding="utf-8")
+          doctype = "<!DOCTYPE html>"
+          _, separator, remainder = html.partition(doctype)
+          if not separator:
+              raise ValueError("index.html is missing its <!DOCTYPE html> marker")
+          index_path.write_text(f"{manifest}\n\n{doctype}{remainder}", encoding="utf-8")
+
+      - name: Commit generated package data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html 'thumbnails/*/thumbnail.png'
+          if ! git diff --cached --quiet; then
+            git commit -m "Update package index and thumbnails"
+            git push
+          fi
