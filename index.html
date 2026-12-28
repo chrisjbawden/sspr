@@ -18,120 +18,6 @@
       "qstart": true,
       "thirdparty": true,
       "size": 294400
-    },
-    {
-      "package": "dsm-terminal",
-      "version": "0.1.3-1",
-      "dname": "DSM Terminal",
-      "desc": "DSM Terminal is a PTY-backed terminal emulator for Synology DSM with multi-window support and an integrated help dialog.",
-      "maintainer": "Chris Bawden",
-      "distributor": "Chris Bawden",
-      "arch": "apollolake avoton braswell broadwell broadwellnk broadwellnkv2 broadwellntbap bromolow cedarview denverton epyc7002 geminilake geminilakenk grantley kvmx64 purley r1000 r1000nk v1000 v1000nk",
-      "firmware": "7.1-42661",
-      "link": "https://chrisjbawden.github.io/sspr/packages/dsm-terminal-0.1.3-1.spk",
-      "thumbnail": [
-        "thumbnails/dsm-terminal-0.1.3-1/thumbnail.png"
-      ],
-      "qinst": true,
-      "qupgrade": true,
-      "qstart": true,
-      "thirdparty": true,
-      "size": 294400
-    },
-    {
-      "package": "dsm-terminal",
-      "version": "0.1.3-2",
-      "dname": "DSM Terminal",
-      "desc": "DSM Terminal is a PTY-backed terminal emulator for Synology DSM with multi-window support and an integrated help dialog.",
-      "maintainer": "Chris Bawden",
-      "distributor": "Chris Bawden",
-      "arch": "apollolake avoton braswell broadwell broadwellnk broadwellnkv2 broadwellntbap bromolow cedarview denverton epyc7002 geminilake geminilakenk grantley kvmx64 purley r1000 r1000nk v1000 v1000nk",
-      "firmware": "7.1-42661",
-      "link": "https://chrisjbawden.github.io/sspr/packages/dsm-terminal-0.1.3-2.spk",
-      "thumbnail": [
-        "thumbnails/dsm-terminal-0.1.3-2/thumbnail.png"
-      ],
-      "qinst": true,
-      "qupgrade": true,
-      "qstart": true,
-      "thirdparty": true,
-      "size": 295424
-    },
-    {
-      "package": "dsm-terminal",
-      "version": "0.1.3-3",
-      "dname": "DSM Terminal",
-      "desc": "DSM Terminal is a PTY-backed terminal emulator for Synology DSM with multi-window support and an integrated help dialog.",
-      "maintainer": "Chris Bawden",
-      "distributor": "Chris Bawden",
-      "arch": "apollolake avoton braswell broadwell broadwellnk broadwellnkv2 broadwellntbap bromolow cedarview denverton epyc7002 geminilake geminilakenk grantley kvmx64 purley r1000 r1000nk v1000 v1000nk",
-      "firmware": "7.1-42661",
-      "link": "https://chrisjbawden.github.io/sspr/packages/dsm-terminal-0.1.3-3.spk",
-      "thumbnail": [
-        "thumbnails/dsm-terminal-0.1.3-3/thumbnail.png"
-      ],
-      "qinst": true,
-      "qupgrade": true,
-      "qstart": true,
-      "thirdparty": true,
-      "size": 1613312
-    },
-    {
-      "package": "dsm-terminal",
-      "version": "0.1.3-4",
-      "dname": "DSM Terminal",
-      "desc": "DSM Terminal is a PTY-backed terminal emulator for Synology DSM with multi-window support and an integrated help dialog.",
-      "maintainer": "Chris Bawden",
-      "distributor": "Chris Bawden",
-      "arch": "apollolake avoton braswell broadwell broadwellnk broadwellnkv2 broadwellntbap bromolow cedarview denverton epyc7002 geminilake geminilakenk grantley kvmx64 purley r1000 r1000nk v1000 v1000nk",
-      "firmware": "7.1-42661",
-      "link": "https://chrisjbawden.github.io/sspr/packages/dsm-terminal-0.1.3-4.spk",
-      "thumbnail": [
-        "thumbnails/dsm-terminal-0.1.3-4/thumbnail.png"
-      ],
-      "qinst": true,
-      "qupgrade": true,
-      "qstart": true,
-      "thirdparty": true,
-      "size": 1616384
-    },
-    {
-      "package": "dsm-terminal",
-      "version": "0.1.3-5",
-      "dname": "DSM Terminal",
-      "desc": "DSM Terminal is a PTY-backed terminal emulator for Synology DSM with multi-window support and an integrated help dialog.",
-      "maintainer": "Chris Bawden",
-      "distributor": "Chris Bawden",
-      "arch": "noarch",
-      "firmware": "7.1-42661",
-      "link": "https://chrisjbawden.github.io/sspr/packages/dsm-terminal-0.1.3-5.spk",
-      "thumbnail": [
-        "thumbnails/dsm-terminal-0.1.3-5/thumbnail.png"
-      ],
-      "qinst": true,
-      "qupgrade": true,
-      "qstart": true,
-      "thirdparty": true,
-      "size": 1616896
-    },
-    {
-      "package": "dsm-terminal",
-      "version": "0.1.3-6",
-      "dname": "DSM Terminal",
-      "desc": "DSM Terminal is a PTY-backed terminal emulator for Synology DSM with multi-window support and an integrated help dialog.",
-      "maintainer": "Chris Bawden",
-      "distributor": "Chris Bawden",
-      "arch": "noarch",
-      "firmware": "7.1-42661",
-      "link": "https://chrisjbawden.github.io/sspr/packages/dsm-terminal-0.1.3-6.spk",
-      "thumbnail": [
-        "thumbnails/dsm-terminal-0.1.3-6/thumbnail.png"
-      ],
-      "qinst": true,
-      "qupgrade": true,
-      "qstart": true,
-      "thirdparty": true,
-      "size": 1619968
     }
   ]
 }
@@ -370,8 +256,38 @@
             text-decoration: none;
         }
 
+        button:disabled {
+            cursor: wait;
+            opacity: 0.9;
+        }
+
         button.copied {
             background: var(--success);
+        }
+
+        .download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-width: 205px;
+        }
+
+        .download-spinner {
+            width: 15px;
+            height: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: download-spin 0.75s linear infinite;
+        }
+
+        .download-spinner[hidden] {
+            display: none;
+        }
+
+        @keyframes download-spin {
+            to { transform: rotate(360deg); }
         }
 
         /* Installation Instructions */
@@ -657,10 +573,10 @@
         </p>
 
         <div class="documentation">
-            <button type="button" onclick="downloadHostingFiles()">
-                Download hosting files
+            <button class="download-button" type="button" onclick="downloadHostingFiles()">
+                <span id="hosting-download-spinner" class="download-spinner" aria-hidden="true" hidden></span>
+                <span id="hosting-download-label" aria-live="polite">Download hosting files</span>
             </button>
-            <p id="hosting-download-status" aria-live="polite"></p>
         </div>
 
     </section>
@@ -827,23 +743,113 @@
     let packageManifest = null;
 
 
+    function encodeTarString(header, value, offset, length) {
+        const bytes = new TextEncoder().encode(value);
+        header.set(bytes.slice(0, length), offset);
+    }
+
+
+    function encodeTarOctal(header, value, offset, length) {
+        const text = value.toString(8).padStart(length - 1, '0') + '\0';
+        encodeTarString(header, text, offset, length);
+    }
+
+
+    function createTar(files) {
+
+        const blocks = [];
+
+        for (const file of files) {
+            const data = file.data instanceof Uint8Array
+                ? file.data
+                : new TextEncoder().encode(file.data);
+            const header = new Uint8Array(512);
+
+            encodeTarString(header, file.name, 0, 100);
+            encodeTarOctal(header, file.mode || 0o644, 100, 8);
+            encodeTarOctal(header, 0, 108, 8);
+            encodeTarOctal(header, 0, 116, 8);
+            encodeTarOctal(header, data.length, 124, 12);
+            encodeTarOctal(header, 0, 136, 12);
+            header.fill(32, 148, 156);
+            header[156] = 48;
+            encodeTarString(header, 'ustar\0', 257, 6);
+            encodeTarString(header, '00', 263, 2);
+
+            const checksum = header.reduce((sum, byte) => sum + byte, 0);
+            const checksumText = checksum.toString(8).padStart(6, '0') + '\0 ';
+            encodeTarString(header, checksumText, 148, 8);
+
+            blocks.push(header, data);
+            const padding = (512 - (data.length % 512)) % 512;
+            if (padding) blocks.push(new Uint8Array(padding));
+        }
+
+        blocks.push(new Uint8Array(1024));
+        const length = blocks.reduce((sum, block) => sum + block.length, 0);
+        const archive = new Uint8Array(length);
+        let offset = 0;
+        for (const block of blocks) {
+            archive.set(block, offset);
+            offset += block.length;
+        }
+        return archive;
+
+    }
+
+
+    async function createExampleSpk(iconBytes) {
+
+        const payload = createTar([{
+            name: 'example.file',
+            data: 'This is an example payload file in the sample Synology package.\n',
+        }]);
+
+        const gzipStream = new Blob([payload])
+            .stream()
+            .pipeThrough(new CompressionStream('gzip'));
+        const packageTgz = new Uint8Array(await new Response(gzipStream).arrayBuffer());
+
+        const info = [
+            'package="example"',
+            'version="1.0-1"',
+            'displayname="Example Package"',
+            'description="Demo package containing example.file only. It is a repository sample, not a functional DSM application."',
+            'arch="noarch"',
+            'maintainer="Example"',
+            'distributor="Example Repository"',
+            'os_min_ver="7.0-40000"',
+            '',
+        ].join('\n');
+
+        return createTar([
+            { name: 'INFO', data: info },
+            { name: 'package.tgz', data: packageTgz },
+            { name: 'PACKAGE_ICON.PNG', data: iconBytes },
+            { name: 'PACKAGE_ICON_256.PNG', data: iconBytes },
+        ]);
+
+    }
+
+
     async function downloadHostingFiles() {
 
         const button = document.querySelector('#hosting-download button');
-        const status = document.getElementById('hosting-download-status');
+        const spinner = document.getElementById('hosting-download-spinner');
+        const label = document.getElementById('hosting-download-label');
 
         if (typeof JSZip === 'undefined') {
-            status.textContent = 'The download tool could not be loaded. Please try again later.';
+            label.textContent = 'Download tool unavailable';
             return;
         }
 
         button.disabled = true;
-        status.textContent = 'Preparing your download…';
+        spinner.hidden = false;
+        label.textContent = 'Preparing download…';
 
         try {
             const zip = new JSZip();
             const files = [
-                ['index.html', 'index.html'],
                 ['README.md', 'README.md'],
                 [
                     'https://raw.githubusercontent.com/chrisjbawden/sspr/refs/heads/main/.github/workflows/generate-thumbnails.yml',
@@ -859,17 +865,47 @@
                 zip.file(archivePath, await response.arrayBuffer());
             }
 
-            const sampleFiles = [
-                ['example.spk', 'packages/example.spk'],
-                ['thumbnails/example-1.0-1/thumbnail.png', 'thumbnails/example-1.0-1/thumbnail.png'],
-            ];
-            for (const [url, archivePath] of sampleFiles) {
-                const response = await fetch(url);
-                if (!response.ok) {
-                    throw new Error(`Could not load ${url}.`);
-                }
-                zip.file(archivePath, await response.arrayBuffer());
+            const thumbnailPath = 'thumbnails/example-1.0-1/thumbnail.png';
+            const thumbnailResponse = await fetch(thumbnailPath);
+            if (!thumbnailResponse.ok) {
+                throw new Error(`Could not load ${thumbnailPath}.`);
             }
+            const iconBytes = new Uint8Array(await thumbnailResponse.arrayBuffer());
+            zip.file(thumbnailPath, iconBytes);
+            const exampleSpk = await createExampleSpk(iconBytes);
+            zip.file('packages/example.spk', exampleSpk);
+
+            const indexResponse = await fetch('index.html');
+            if (!indexResponse.ok) {
+                throw new Error('Could not load index.html.');
+            }
+            const currentIndex = await indexResponse.text();
+            const doctype = '<!DOCTYPE html>';
+            const doctypeIndex = currentIndex.indexOf(doctype);
+            if (doctypeIndex < 0) {
+                throw new Error('Could not find the HTML document in index.html.');
+            }
+            const exampleManifest = {
+                packages: [{
+                    package: 'example',
+                    version: '1.0-1',
+                    dname: 'Example Package',
+                    desc: 'Demo package containing example.file only.',
+                    maintainer: 'Example',
+                    distributor: 'Example Repository',
+                    arch: 'noarch',
+                    firmware: '7.0-40000',
+                    link: 'packages/example.spk',
+                    thumbnail: [thumbnailPath],
+                    qinst: true,
+                    qupgrade: true,
+                    qstart: true,
+                    thirdparty: true,
+                    size: exampleSpk.length,
+                }],
+            };
+            const cleanIndex = `${JSON.stringify(exampleManifest, null, 2)}\n\n${currentIndex.slice(doctypeIndex)}`;
+            zip.file('index.html', cleanIndex);
 
             const blob = await zip.generateAsync({ type: 'blob' });
             const downloadUrl = URL.createObjectURL(blob);
@@ -878,12 +914,16 @@
             link.download = 'synology-package-repository-files.zip';
             link.click();
             setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-            status.textContent = 'Your download is ready.';
+            label.textContent = 'Download ready';
         } catch (error) {
             console.error('Unable to prepare hosting files:', error);
-            status.textContent = error.message || 'Unable to prepare the download.';
+            label.textContent = error.message || 'Unable to prepare download';
         } finally {
+            spinner.hidden = true;
             button.disabled = false;
+            setTimeout(() => {
+                label.textContent = 'Download hosting files';
+            }, 3000);
         }
 
     }
