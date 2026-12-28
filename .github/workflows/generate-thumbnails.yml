@@ -5,7 +5,8 @@ on:
   push:
     paths:
       - "packages/*.spk"
-      - ".github/workflows/update-package-index.yml"
+      - "README.md"
+      - ".github/workflows/generate-thumbnails.yml"
 
 permissions:
   contents: write
