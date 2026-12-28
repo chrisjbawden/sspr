@@ -575,7 +575,7 @@
         <div class="documentation">
             <button class="download-button" type="button" onclick="downloadHostingFiles()">
                 <span id="hosting-download-spinner" class="download-spinner" aria-hidden="true" hidden></span>
-                <span id="hosting-download-label" aria-live="polite">Download hosting files</span>
+                <span id="hosting-download-label" aria-live="polite">Download files</span>
             </button>
         </div>
 
@@ -963,7 +963,7 @@
             spinner.hidden = true;
             button.disabled = false;
             setTimeout(() => {
-                label.textContent = 'Download hosting files';
+                label.textContent = 'Download files';
             }, 3000);
         }
 
